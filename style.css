@@ -1,0 +1,44 @@
+* {
+    box-sizing: border-box;
+}
+.container {
+    display: grid;
+    grid-template-columns: repeat(8, 1fr);
+    width: 90vmin;
+    height: 90vmin;
+    border: 15px solid darkred;
+    margin: 10px;
+    aspect-ratio: 1/1;
+}
+.sqr {
+    font-size: 30px;
+    z-index: 1;
+    transition: 0.3s ease;
+    cursor: pointer;
+    text-align: center;
+    align-content: center;
+    height: 100%;
+    width: 100%;
+    background-color: burlywood;
+}
+.row {
+    display: grid;
+    grid-template-rows: repeat(8, 1fr);
+}
+.row:nth-child(odd) .sqr:nth-child(even) {
+    background-color: brown;
+}
+.row:nth-child(even) .sqr:nth-child(odd) {
+    background-color: brown;
+}
+.row:nth-child(even) .sqr:nth-child(even) {
+    background-color: burlywood;
+}
+.sqr:hover {
+    z-index: 2;
+    scale: 1.2;
+}
+.sqr::backdrop {
+    z-index: 1;
+    scale: 1;
+}
